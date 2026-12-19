@@ -111,9 +111,10 @@
     # Les paquets marqués utilisent la table 51820
     postSetup = ''
       ${pkgs.iproute2}/bin/ip rule add fwmark 51820 table 51820 priority 100
-    '';
+      ${pkgs.iproute2}/bin/ip rule add oif protonvpn table 51820 priority 101    '';
     postShutdown = ''
       ${pkgs.iproute2}/bin/ip rule del fwmark 51820 table 51820 priority 100 || true
+      ${pkgs.iproute2}/bin/ip rule del oif protonvpn table 51820 priority 101 || true
     '';
   };
 
