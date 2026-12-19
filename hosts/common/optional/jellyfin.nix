@@ -2,7 +2,7 @@
 {
   services.jellyfin = {
     enable = true;
-    user = "ciflire";
+    user = "homelab";
     openFirewall = true;
   };
 }
