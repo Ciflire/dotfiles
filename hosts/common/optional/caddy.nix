@@ -14,7 +14,7 @@
           reverse_proxy 127.0.0.1:3000
         '';
       };
-      "jellyfin.craplume.fr" = {
+      "watch.craplume.fr" = {
         extraConfig = ''
           tls internal
           reverse_proxy 127.0.0.1:8096
