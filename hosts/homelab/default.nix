@@ -144,25 +144,20 @@ in
   networking.nftables.tables.qbit-vpn = {
     family = "inet";
     content = ''
-      # Marque les paquets de qBittorrent (type route : force un nouveau routage)
-      chain mark-out {
-        type route hook output priority mangle; policy accept;
-        meta skuid 994 meta mark set 51820
-      }
-
-      # Réécrit l'IP source (celle de l'interface physique) en 10.2.0.2
       chain nat-post {
         type nat hook postrouting priority srcnat; policy accept;
         oifname "protonvpn" masquerade
       }
 
-      # Kill switch : qBittorrent ne peut sortir que par le VPN (ou en local)
       chain killswitch {
         type filter hook output priority filter; policy accept;
-        meta skuid 994 oifname != { "lo", "protonvpn" } drop
+        # Les paquets chiffrés de WireGuard portent l'UID de qBittorrent : on les laisse passer
+        ip daddr ${endpointIp} udp dport 51820 accept
+        meta skuid ${qbUid} oifname != { "lo", "protonvpn" } drop
       }
     '';
   };
+
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
   # on your system were taken. It‘s perfectly fine and recommended to leave
