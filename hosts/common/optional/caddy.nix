@@ -44,7 +44,7 @@
           reverse_proxy 127.0.0.1:7878
         '';
       };
-      "seerr.craplume.fr" = {
+      "catalogue.craplume.fr" = {
         extraConfig = ''
           tls internal
           reverse_proxy 127.0.0.1:5055
