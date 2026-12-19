@@ -15,7 +15,6 @@
     ./locales.nix
     ./networking.nix
     ./nix.nix
-    ./sops.nix
   ];
 
   # This should be handled by config.security.pam.sshAgentAuth.enable
