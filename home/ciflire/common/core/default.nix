@@ -86,7 +86,6 @@
     shfmt
     slurp
     steam-run # for running non-NixOS-packaged binaries on Nix
-    tidal-hifi
     usbutils
     uv
     vlc

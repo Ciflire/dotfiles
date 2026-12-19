@@ -22,6 +22,8 @@
   ];
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ "kvm-amd" ];
+
+  boot.kernelPackages = pkgs.linuxPackages_latest;
   boot.extraModulePackages = [ ];
 
   fileSystems."/" = {
@@ -42,7 +44,7 @@
   };
 
   swapDevices = [
-    { device = "/dev/mapper/luks-4afbcf82-b71b-4208-a2de-732ecf36f404"; }
+    { device = "/dev/mapper/swap"; }
   ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";

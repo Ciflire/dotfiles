@@ -62,7 +62,7 @@
 
       "homelab" = {
         host = "homelab";
-        hostname = "192.168.1.83";
+        hostname = "ssh.craplume.fr";
         user = "homelab";
         identityFile = [
           "~/.ssh/homelab"

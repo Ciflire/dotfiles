@@ -20,7 +20,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   src = requireFile {
     name = "MonoLisa.zip";
-    sha256 = "sha256-8mzPFX84EBN2tSpBJ1Sh0PEsAG1vb1txkpw4iCqkY1s=";
+    sha256 = "sha256-uRpa/JS/TjxYyQKX/ZI1l7ZyQx8zJWwxZUAtjSNzTK4=";
     message = "Could not requireFile";
   };
 
