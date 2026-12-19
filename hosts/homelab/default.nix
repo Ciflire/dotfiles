@@ -4,8 +4,8 @@
 
 { config, pkgs, ... }:
 let
-  qbUser = config.services.qbittorrent.user;
-  qbUid = toString config.users.users.${qbUser}.uid;
+  qbUser = "qbittorrent";
+  qbUid = "994";
   table = "51820";
   endpointIp = "62.93.166.122"; # IP de l'endpoint Proton
 in
