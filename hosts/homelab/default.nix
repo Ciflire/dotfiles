@@ -93,6 +93,56 @@
     "1.1.1.1"
     "9.9.9.9"
   ];
+
+
+# --- WireGuard : interface sur l'hôte, routes dans une table dédiée ---
+  networking.wireguard.interfaces.protonvpn = {
+    ips = [ "10.2.0.2/32" ];
+    privateKeyFile = "/var/lib/wireguard/protonvpn.key";
+    table = "51820";   # la route par défaut va dans la table 51820, pas dans main
+    peers = [{
+      publicKey = "IjsYenMdJFqbaNdVDx9t9NROTkA4EHBpXVejC36E1Wk=";
+      endpoint = "62.93.166.122:51820";
+      allowedIPs = [ "0.0.0.0/0" ];
+      persistentKeepalive = 25;
+    }];
+
+    # Les paquets marqués utilisent la table 51820
+    postSetup = ''
+      ${pkgs.iproute2}/bin/ip rule add fwmark 51820 table 51820 priority 100
+    '';
+    postShutdown = ''
+      ${pkgs.iproute2}/bin/ip rule del fwmark 51820 table 51820 priority 100 || true
+    '';
+  };
+
+  # Les réponses arrivent par le tunnel alors que main route vers l'interface physique
+  networking.firewall.checkReversePath = "loose";
+
+  # --- Marquage par UID, masquerade et kill switch ---
+  networking.nftables.enable = true;
+  networking.nftables.tables.qbit-vpn = {
+    family = "inet";
+    content = ''
+      # Marque les paquets de qBittorrent (type route : force un nouveau routage)
+      chain mark-out {
+        type route hook output priority mangle; policy accept;
+        meta skuid "qbittorrent" meta mark set 51820
+      }
+
+      # Réécrit l'IP source (celle de l'interface physique) en 10.2.0.2
+      chain nat-post {
+        type nat hook postrouting priority srcnat; policy accept;
+        oifname "protonvpn" masquerade
+      }
+
+      # Kill switch : qBittorrent ne peut sortir que par le VPN (ou en local)
+      chain killswitch {
+        type filter hook output priority filter; policy accept;
+        meta skuid "qbittorrent" oifname != { "lo", "protonvpn" } drop
+      }
+    '';
+  };
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
   # on your system were taken. It‘s perfectly fine and recommended to leave
