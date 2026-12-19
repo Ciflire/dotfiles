@@ -133,7 +133,7 @@
       # Marque les paquets de qBittorrent (type route : force un nouveau routage)
       chain mark-out {
         type route hook output priority mangle; policy accept;
-        meta skuid "qbittorrent" meta mark set 51820
+        meta skuid qbittorrent meta mark set 51820
       }
 
       # Réécrit l'IP source (celle de l'interface physique) en 10.2.0.2
@@ -145,7 +145,7 @@
       # Kill switch : qBittorrent ne peut sortir que par le VPN (ou en local)
       chain killswitch {
         type filter hook output priority filter; policy accept;
-        meta skuid "qbittorrent" oifname != { "lo", "protonvpn" } drop
+        meta skuid qbittorrent oifname != { "lo", "protonvpn" } drop
       }
     '';
   };
