@@ -13,6 +13,7 @@
 
       ../common/optional/caddy.nix
       ../common/optional/jellyfin.nix
+      ../common/optional/prowlarr.nix
       ../common/optional/qbittorrent.nix
       ../common/optional/radarr.nix
       ../common/optional/seerr.nix
