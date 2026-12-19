@@ -11,6 +11,7 @@
 
       ../common/core
 
+      ../common/optional/caddy.nix
       ../common/optional/jellyfin.nix
     ];
 

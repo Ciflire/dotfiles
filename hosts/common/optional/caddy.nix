@@ -1,5 +1,6 @@
 { pkgs, ... }:
 {
+  networking.firewall.allowedTCPPorts = [80 443];
   services.caddy = {
     enable = true;
 
@@ -28,13 +29,13 @@
       "prowlarr.craplume.fr" = {
         extraConfig = ''
           tls internal
-          reverse_proxy 127.0.0.1:9696    
+          reverse_proxy 127.0.0.1:9696
         '';
       };
       "qbittorrent.craplume.fr" = {
         extraConfig = ''
           tls internal
-          reverse_proxy 127.0.0.1:8080   
+          reverse_proxy 127.0.0.1:8080
         '';
       };
       "radarr.craplume.fr" = {
@@ -52,7 +53,7 @@
       "sonarr.craplume.fr" = {
         extraConfig = ''
           tls internal
-          reverse_proxy 127.0.0.1:8989    
+          reverse_proxy 127.0.0.1:8989
         '';
       };
       "vaultwarden.craplume.fr" = {
