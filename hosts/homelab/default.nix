@@ -23,6 +23,7 @@ in
     ../common/optional/radarr.nix
     ../common/optional/seerr.nix
     ../common/optional/sonarr.nix
+    ../common/optional/wizarr.nix
   ];
 
   # Bootloader.

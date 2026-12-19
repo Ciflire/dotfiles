@@ -11,7 +11,6 @@
     common/optional/thunderbird.nix
     common/optional/tui.nix
 
-    common/optional/language_setups/csharp.nix
     common/optional/language_setups/nix.nix
     common/optional/language_setups/typst.nix
   ];

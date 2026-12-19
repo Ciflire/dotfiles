@@ -33,6 +33,17 @@
 
   boot.initrd.luks.devices."luks-d3d58b11-aab6-48ca-9a1f-91cffb962c9c".device =
     "/dev/disk/by-uuid/d3d58b11-aab6-48ca-9a1f-91cffb962c9c";
+  boot.initrd.luks.devices."cryptswap".device =
+    "/dev/disk/by-uuid/450448e3-60d6-4d4f-8d79-c5a867f11195";
+  swapDevices = [
+    {
+      device = "/dev/mapper/cryptswap";
+      options = [
+        "nofail"
+        "x-systemd.device-timeoout=5s"
+      ];
+    }
+  ];
 
   fileSystems."/boot" = {
     device = "/dev/disk/by-uuid/2B6A-D469";
@@ -42,10 +53,6 @@
       "dmask=0077"
     ];
   };
-
-  swapDevices = [
-    { device = "/dev/mapper/swap"; }
-  ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
