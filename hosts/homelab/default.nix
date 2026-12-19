@@ -94,18 +94,19 @@
     "9.9.9.9"
   ];
 
-
-# --- WireGuard : interface sur l'hôte, routes dans une table dédiée ---
+  # --- WireGuard : interface sur l'hôte, routes dans une table dédiée ---
   networking.wireguard.interfaces.protonvpn = {
     ips = [ "10.2.0.2/32" ];
     privateKeyFile = "/var/lib/wireguard/protonvpn.key";
-    table = "51820";   # la route par défaut va dans la table 51820, pas dans main
-    peers = [{
-      publicKey = "IjsYenMdJFqbaNdVDx9t9NROTkA4EHBpXVejC36E1Wk=";
-      endpoint = "62.93.166.122:51820";
-      allowedIPs = [ "0.0.0.0/0" ];
-      persistentKeepalive = 25;
-    }];
+    table = "51820"; # la route par défaut va dans la table 51820, pas dans main
+    peers = [
+      {
+        publicKey = "IjsYenMdJFqbaNdVDx9t9NROTkA4EHBpXVejC36E1Wk=";
+        endpoint = "62.93.166.122:51820";
+        allowedIPs = [ "0.0.0.0/0" ];
+        persistentKeepalive = 25;
+      }
+    ];
 
     # Les paquets marqués utilisent la table 51820
     postSetup = ''
@@ -116,7 +117,12 @@
     '';
   };
 
-  # Les réponses arrivent par le tunnel alors que main route vers l'interface physique
+  users.users.qbittorrent = {
+    isSystemUser = true;
+    group = "qbittorrent";
+    # pas de shell de login nécessaire
+  };
+  users.groups.qbittorrent = { }; # Les réponses arrivent par le tunnel alors que main route vers l'interface physique
   networking.firewall.checkReversePath = "loose";
 
   # --- Marquage par UID, masquerade et kill switch ---
