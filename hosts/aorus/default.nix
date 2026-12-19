@@ -15,6 +15,7 @@
     ../common/optional/git.nix
     ../common/optional/nh.nix
     ../common/optional/pipewire.nix
+    ../common/optional/sops.nix
     ../common/optional/steam.nix
     ../common/optional/term_tools.nix
     ../common/optional/wireguard.nix
