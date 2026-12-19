@@ -26,6 +26,7 @@
     ../common/optional/bash.nix
     ../common/optional/bluetooth.nix
     ../common/optional/git.nix
+    ../common/optional/gpat.nix
     ../common/optional/nh.nix
     ../common/optional/pipewire.nix
     ../common/optional/nh.nix
