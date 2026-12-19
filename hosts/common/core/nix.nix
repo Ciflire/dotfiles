@@ -22,6 +22,5 @@
       download-buffer-size = 524288000;
       warn-dirty = false;
     };
-    extraOptions = "!include ${config.sops.secrets."github_token".path}";
   };
 }
