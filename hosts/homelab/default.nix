@@ -5,20 +5,20 @@
 { config, pkgs, ... }:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
 
-      ../common/core
+    ../common/core
 
-      ../common/optional/caddy.nix
-      ../common/optional/jellyfin.nix
-      ../common/optional/prowlarr.nix
-      ../common/optional/qbittorrent.nix
-      ../common/optional/radarr.nix
-      ../common/optional/seerr.nix
-      ../common/optional/sonarr.nix
-    ];
+    ../common/optional/caddy.nix
+    ../common/optional/jellyfin.nix
+    ../common/optional/prowlarr.nix
+    ../common/optional/qbittorrent.nix
+    ../common/optional/radarr.nix
+    ../common/optional/seerr.nix
+    ../common/optional/sonarr.nix
+  ];
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
@@ -49,8 +49,8 @@
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
-  #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-  #  wget
+    #  vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
+    #  wget
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
@@ -84,6 +84,15 @@
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;
 
+  services.resolved.enable = true;
+
+  networking.networkmanager.dns = "systemd-resolved";
+
+  # Optionnel : DNS globaux par défaut
+  networking.nameservers = [
+    "1.1.1.1"
+    "9.9.9.9"
+  ];
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
   # on your system were taken. It‘s perfectly fine and recommended to leave
