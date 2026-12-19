@@ -3,7 +3,12 @@
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
 { config, pkgs, ... }:
-
+let
+  qbUser = config.services.qbittorrent.user;
+  qbUid = toString config.users.users.${qbUser}.uid;
+  table = "51820";
+  endpointIp = "62.93.166.122"; # IP de l'endpoint Proton
+in
 {
   imports = [
     # Include the results of the hardware scan.
@@ -110,11 +115,19 @@
 
     # Les paquets marqués utilisent la table 51820
     postSetup = ''
-      ${pkgs.iproute2}/bin/ip rule add fwmark 51820 table 51820 priority 100
-      ${pkgs.iproute2}/bin/ip rule add oif protonvpn table 51820 priority 101    '';
+      # Le trafic WireGuard vers l'endpoint ne doit jamais entrer dans le tunnel
+      ${pkgs.iproute2}/bin/ip rule add to ${endpointIp}/32 lookup main priority 98
+            # Tout ce que fait l'utilisateur qbittorrent passe par la table du VPN
+            ${pkgs.iproute2}/bin/ip rule add uidrange ${qbUid}-${qbUid} table ${table} priority 99
+            # Sockets liés à l'interface ou à son adresse
+            ${pkgs.iproute2}/bin/ip rule add oif protonvpn table ${table} priority 101
+            ${pkgs.iproute2}/bin/ip rule add from 10.2.0.2 table ${table} priority 102
+    '';
     postShutdown = ''
-      ${pkgs.iproute2}/bin/ip rule del fwmark 51820 table 51820 priority 100 || true
-      ${pkgs.iproute2}/bin/ip rule del oif protonvpn table 51820 priority 101 || true
+      ${pkgs.iproute2}/bin/ip rule del to ${endpointIp}/32 lookup main priority 98 || true
+      ${pkgs.iproute2}/bin/ip rule del uidrange ${qbUid}-${qbUid} table ${table} priority 99 || true
+      ${pkgs.iproute2}/bin/ip rule del oif protonvpn table ${table} priority 101 || true
+      ${pkgs.iproute2}/bin/ip rule del from 10.2.0.2 table ${table} priority 102 || true
     '';
   };
 
