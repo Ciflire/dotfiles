@@ -3,6 +3,16 @@
   services.qbittorrent = {
     enable = true;
     serverConfig = {
+      Application.FileLogger = {
+        Age = 1;
+        AgeType = 1;
+        Backup = true;
+        DeleteOld = true;
+        Enabled = true;
+        MaxSizeBytes = 66560;
+        Path = logs;
+      };
+
       BitTorrent.Session = {
         Interface = "protonvpn";
         InterfaceName = "protonvpn";
@@ -11,6 +21,15 @@
         MaxActiveDownloads = 100;
         MaxActiveTorrents = 500;
         MaxActiveUploads = 100;
+        DisableAutoTMMByDefault = false;
+        DisableAutoTMMTriggers = {
+          CategorySavePathChanged = false;
+          DefaultSavePathChanged = false;
+        };
+        StartPaused = false;
+      };
+      Core = {
+        AutoDeleteAddedTorrentFile = "Never";
       };
       Preferences = {
         WebUI = {
