@@ -18,6 +18,7 @@ in
 
     ../common/optional/caddy.nix
     ../common/optional/jellyfin.nix
+    ../common/optional/prometheus.nix
     ../common/optional/prowlarr.nix
     ../common/optional/qbittorrent.nix
     ../common/optional/radarr.nix
