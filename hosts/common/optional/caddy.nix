@@ -55,6 +55,11 @@
           reverse_proxy 127.0.0.1:5690
         '';
       };
+      "prometheus.craplume.fr" = {
+        extraConfig = ''
+          reverse_proxy 127.0.0.1:9000
+        '';
+      };
     };
   };
 
