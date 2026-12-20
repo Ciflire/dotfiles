@@ -10,7 +10,7 @@
         DeleteOld = true;
         Enabled = true;
         MaxSizeBytes = 66560;
-        Path = logs;
+        Path = "logs";
       };
 
       BitTorrent.Session = {
