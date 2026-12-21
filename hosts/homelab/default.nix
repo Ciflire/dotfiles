@@ -17,6 +17,7 @@ in
     ../common/core
 
     ../common/optional/caddy.nix
+    ../common/optional/grafana.nix
     ../common/optional/jellyfin.nix
     ../common/optional/prometheus.nix
     ../common/optional/prowlarr.nix

@@ -60,6 +60,11 @@
           reverse_proxy 127.0.0.1:9090
         '';
       };
+      "monitoring.craplume.fr" = {
+        extraConfig = ''
+          reverse_proxy 127.0.0.1:3000
+        '';
+      };
     };
   };
 
