@@ -24,6 +24,7 @@ in
     ../common/optional/prowlarr.nix
     ../common/optional/qbittorrent.nix
     ../common/optional/radarr.nix
+    ../common/optional/rustatio.nix
     ../common/optional/seerr.nix
     ../common/optional/sonarr.nix
     ../common/optional/wizarr.nix
