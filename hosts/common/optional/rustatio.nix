@@ -11,7 +11,7 @@
       PGID = "994"; # à vérifier avec : id -g qbittorrent
     };
     environmentFiles = [ "/var/lib/rustatio/env" ];
-    volumes = [ "rustatio_data:/data" ];
+    volumes = [ "rustatio_data:/data" "/data/torrents:/torrents:ro"];
   };
 
   # Bloque ce qui ne passe pas par le VPN pour cet UID
