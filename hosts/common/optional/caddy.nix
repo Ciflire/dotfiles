@@ -5,6 +5,11 @@
     enable = true;
 
     virtualHosts = {
+      "clonarr.craplume.fr" = {
+        extraConfig = ''
+          reverse_proxy 127.0.0.1:6060
+        '';
+      };
       "git.craplume.fr" = {
         extraConfig = ''
           reverse_proxy 127.0.0.1:3000
