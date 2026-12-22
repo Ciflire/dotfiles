@@ -13,6 +13,14 @@
           }
         ];
       }
+      {
+        job_name = "process";
+        static_configs = [
+          {
+            targets = [ "127.0.0.1:${toString config.services.prometheus.exporters.process.port}" ];
+          }
+        ];
+      }
     ];
 
     exporters = {
@@ -24,6 +32,18 @@
           "systemd"
           "diskstats"
           "filesystem"
+          "processes"
+        ];
+      };
+      process = {
+        enable = true;
+        port = 9256;
+        listenAddress = "127.0.0.1";
+        settings.process_names = [
+          {
+            name = "{{.Comm}}";
+            cmdline = [ ".+" ];
+          }
         ];
       };
     };
